@@ -4,7 +4,7 @@ temp_images/*.jpg
 logs/
 # Base YOLO model — auto-downloaded by ultralytics on first run
 yolo11n.pt
-# Large exports — regenerate with `mise run export`
+# Large exports — regenerate with `mise run //apps/cat-detection:export`
 models/*.torchscript
 models/*.onnx
 

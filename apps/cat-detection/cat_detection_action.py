@@ -1,5 +1,6 @@
 import os
 import cv2
+from uuid import uuid4
 from pydub import AudioSegment
 from pydub.playback import play
 
@@ -12,6 +13,7 @@ CONFIRMATION_COUNT = 5
 _HERE = os.path.dirname(os.path.abspath(__file__))
 IMAGE_DIR = os.path.join(_HERE, "temp_images")
 SOUND_PATH = os.path.join(_HERE, "assets", "scare_sound.wav")
+ACTION_LOG_PATH = os.path.join(_HERE, "logs", "action.log")
 
 
 class CatDetectionAction:
@@ -28,7 +30,7 @@ class CatDetectionAction:
         self.conf_threshold = conf_threshold
         self.confirmation_count = confirmation_count
         self._stranger_streak = 0
-        self._logger = get_logger("action", "logs/action.log")
+        self._logger = get_logger("action", ACTION_LOG_PATH)
 
     def process(self, frame, results) -> None:
         detected_objects = results[0].boxes.cls.tolist()
@@ -62,6 +64,7 @@ class CatDetectionAction:
 
     def _save_and_upload(self, frame, label: str, conf: float) -> None:
         timestamp = get_timestamp_in_deciseconds()
-        file_path = os.path.join(self.image_dir, f"{timestamp}.jpg")
+        file_name = f"{timestamp}_{label}_{conf}_{uuid4().hex[:8]}"
+        file_path = os.path.join(self.image_dir, f"{file_name}.jpg")
         cv2.imwrite(file_path, frame)
-        upload_to_s3(file_path, f"{timestamp}_{label}_{conf}")
+        upload_to_s3(file_path, file_name)

@@ -1,17 +1,22 @@
 #!/bin/bash
-echo "Starting script at $(date)" >> /home/pi/cat-detection/logs/autostart.log
+APP_DIR="${APP_DIR:-/home/pi/cat-detector-monorepo/apps/cat-detection}"
+LOG_DIR="$APP_DIR/logs"
+
+mkdir -p "$LOG_DIR"
+
+echo "Starting script at $(date)" >> "$LOG_DIR/autostart.log"
 
 # Navigate to the working directory
-cd /home/pi/cat-detection || { echo "Failed to change directory" >> /home/pi/cat-detection/logs/autostart.log; exit 1; }
+cd "$APP_DIR" || { echo "Failed to change directory" >> "$LOG_DIR/autostart.log"; exit 1; }
 
 # Activate Python virtual environment
-echo "Activating virtual environment..." >> /home/pi/cat-detection/logs/autostart.log
-source /home/pi/cat-detection/.venv/bin/activate || { echo "Failed to activate virtual environment" >> /home/pi/cat-detection/logs/autostart.log; exit 1; }
+echo "Activating virtual environment..." >> "$LOG_DIR/autostart.log"
+source "$APP_DIR/.venv/bin/activate" || { echo "Failed to activate virtual environment" >> "$LOG_DIR/autostart.log"; exit 1; }
 
 # Update the repository (optional)
-echo "Updating repository..." >> /home/pi/cat-detection/logs/autostart.log
-git pull origin main >> /home/pi/cat-detection/logs/autostart.log 2>&1
+echo "Updating repository..." >> "$LOG_DIR/autostart.log"
+git pull origin main >> "$LOG_DIR/autostart.log" 2>&1
 
 # Start the Python script and log its output
-echo "Starting cat_detection.py..." >> /home/pi/cat-detection/logs/autostart.log
-python /home/pi/cat-detection/cat_detection.py >> /home/pi/cat-detection/logs/python-output.log 2>&1
+echo "Starting cat_detection.py..." >> "$LOG_DIR/autostart.log"
+python "$APP_DIR/cat_detection.py" >> "$LOG_DIR/python-output.log" 2>&1

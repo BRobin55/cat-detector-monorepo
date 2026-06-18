@@ -97,11 +97,14 @@ cd apps/cat-detection && uv sync   # Python dependencies
 # Backend
 cp apps/backend/.env.example apps/backend/.env
 
+# Frontend (optional, defaults to http://localhost:3000)
+cp apps/frontend/.env.example apps/frontend/.env
+
 # Cat detection
 cp apps/cat-detection/.env.example apps/cat-detection/.env
 ```
 
-Fill in your AWS credentials and Roboflow API key in both `.env` files.
+Fill in your AWS credentials and Roboflow API key in the backend and cat-detection `.env` files.
 
 ### 3. Run locally
 
@@ -128,7 +131,7 @@ cp .env.example .env   # fill in credentials
 # Run
 uv run python cat_detection.py
 
-# Autostart on boot — copy deploy/autostart.sh to /etc/systemd or crontab
+# Autostart on boot — adapt deploy/autostart.sh for your checkout path and run it via systemd or crontab
 ```
 
 The model runs NCNN inference (`models/best_ncnn_model/`) — no GPU required.

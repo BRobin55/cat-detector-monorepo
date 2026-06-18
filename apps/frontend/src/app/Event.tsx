@@ -1,7 +1,7 @@
 import { ImageReturnEventType, ImageReturnImageType } from './App';
 import { ToastContainer, toast } from 'react-toastify';
 
-const API = 'http://localhost:3000';
+const API = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
 
 const CLASS_META: Record<string, { label: string; border: string; badge: string }> = {
   '0': {

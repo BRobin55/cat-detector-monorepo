@@ -1,46 +1,82 @@
-import nx from '@nx/eslint-plugin';
+import js from '@eslint/js';
+import tseslint from 'typescript-eslint';
+import prettierConfig from 'eslint-config-prettier';
+
+const commonGlobals = {
+  console: 'readonly',
+  setTimeout: 'readonly',
+  clearTimeout: 'readonly',
+  URL: 'readonly',
+};
+
+const nodeGlobals = {
+  Buffer: 'readonly',
+  __dirname: 'readonly',
+  exports: 'readonly',
+  module: 'readonly',
+  process: 'readonly',
+  require: 'readonly',
+};
+
+const browserGlobals = {
+  Blob: 'readonly',
+  document: 'readonly',
+  fetch: 'readonly',
+  FileReader: 'readonly',
+  HTMLImageElement: 'readonly',
+  localStorage: 'readonly',
+  navigator: 'readonly',
+  window: 'readonly',
+};
 
 export default [
-  ...nx.configs['flat/base'],
-  ...nx.configs['flat/typescript'],
-  ...nx.configs['flat/javascript'],
   {
     ignores: [
-      '**/dist',
+      '**/.venv/**',
+      '**/coverage/**',
+      '**/dist/**',
+      '**/node_modules/**',
       '**/vite.config.*.timestamp*',
       '**/vitest.config.*.timestamp*',
     ],
   },
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
   {
-    files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
-    rules: {
-      '@nx/enforce-module-boundaries': [
-        'error',
-        {
-          enforceBuildableLibDependency: true,
-          allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?js$'],
-          depConstraints: [
-            {
-              sourceTag: '*',
-              onlyDependOnLibsWithTags: ['*'],
-            },
-          ],
-        },
-      ],
+    files: ['**/*.{js,mjs,cjs,ts,tsx}'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      globals: commonGlobals,
     },
   },
   {
     files: [
-      '**/*.ts',
-      '**/*.tsx',
-      '**/*.cts',
-      '**/*.mts',
-      '**/*.js',
-      '**/*.jsx',
-      '**/*.cjs',
-      '**/*.mjs',
+      '*.config.{js,mjs,cjs}',
+      'apps/backend/**/*.{ts,js,mjs,cjs}',
+      'apps/frontend/*.{js,mjs,cjs}',
     ],
-    // Override or add rules here
-    rules: {},
+    languageOptions: {
+      globals: {
+        ...commonGlobals,
+        ...nodeGlobals,
+      },
+    },
   },
+  {
+    files: ['**/*.config.{js,mjs,cjs}'],
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
+  {
+    files: ['apps/frontend/src/**/*.{ts,tsx}'],
+    languageOptions: {
+      globals: {
+        ...commonGlobals,
+        ...browserGlobals,
+      },
+    },
+  },
+  prettierConfig,
 ];

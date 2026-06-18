@@ -1,12 +1,13 @@
 {
   "name": "cat-detector-monorepo",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "license": "MIT",
   "scripts": {
     "frontend": "mise run //apps/frontend:dev",
     "backend": "mise run //apps/backend:dev",
     "build": "mise run //apps/frontend:build && mise run //apps/backend:build",
-    "typecheck": "mise run //apps/frontend:typecheck && mise run //apps/backend:build"
+    "typecheck": "mise run //apps/frontend:typecheck && mise run //apps/backend:build",
+    "lint": "npx eslint ."
   },
   "private": true,
   "dependencies": {

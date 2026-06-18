@@ -45,7 +45,7 @@ def copy_best_weights() -> None:
         shutil.copy(BEST_PT, GIT_MODEL_PATH)
         print(f"Copied best.pt to {GIT_MODEL_PATH}")
     else:
-        print("❌ best.pt not found!")
+        print("best.pt not found!")
 
 
 def git_commit_and_push() -> None:
@@ -80,6 +80,9 @@ def patch_data_yaml(yaml_path: str) -> None:
 
 if __name__ == "__main__":
     latest_id = get_latest_version_id()
+    if latest_id is None:
+        raise SystemExit("Could not determine latest Roboflow version ID")
+
     print("Latest version ID:", latest_id)
     download_dataset(latest_id)
     patch_data_yaml(YOLO_DATA)

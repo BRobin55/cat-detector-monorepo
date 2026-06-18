@@ -1,4 +1,5 @@
 import os
+import subprocess
 import numpy as np
 import wave
 
@@ -48,4 +49,4 @@ def generate_pulsed_noise(duration_ms=5000, frequency=18000, pulse_ms=100, gap_m
 if __name__ == "__main__":
     generate_noise()
     player = "afplay" if os.uname().sysname == "Darwin" else "aplay"
-    os.system(f"{player} {_DEFAULT_OUTPUT}")
+    subprocess.run([player, _DEFAULT_OUTPUT], check=False)

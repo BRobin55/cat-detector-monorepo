@@ -1,11 +1,15 @@
 import cv2
+import os
 import time
 from ultralytics import YOLO
 from picamera2 import Picamera2
 
 from cat_detection_action import CatDetectionAction
 
-model = YOLO("models/best_ncnn_model", task="detect")
+_HERE = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(_HERE, "models", "best_ncnn_model")
+
+model = YOLO(MODEL_PATH, task="detect")
 
 CAM_WIDTH = 640
 CAM_HEIGHT = 640

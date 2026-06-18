@@ -22,6 +22,13 @@ const s3 = new S3Client({
 const EVENT_GAP_DECI_SECONDS = 2 * 600; // 120 seconds between events
 const DEFAULT_PAGE_SIZE = 20;
 
+function getDeciSecondsFromUploadKey(key: string) {
+  const fileName = key.replace(/^uploads\//, '').replace(/\.jpg$/i, '');
+  const timestamp = Number(fileName.split('_')[0]);
+
+  return Number.isFinite(timestamp) ? timestamp : null;
+}
+
 @Injectable()
 export class AppService {
   private readonly BUCKET = process.env.AWS_BUCKET_NAME!;
@@ -43,10 +50,13 @@ export class AppService {
 
         for (const item of data.Contents ?? []) {
           if (item.Key && !item.Key.endsWith('/')) {
-            allKeys.push({
-              key: item.Key,
-              deciSeconds: parseInt(item.Key.replace('uploads/', '')),
-            });
+            const deciSeconds = getDeciSecondsFromUploadKey(item.Key);
+            if (deciSeconds !== null) {
+              allKeys.push({
+                key: item.Key,
+                deciSeconds,
+              });
+            }
           }
         }
 

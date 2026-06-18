@@ -3,7 +3,9 @@ import boto3
 from dotenv import load_dotenv
 from logger import get_logger
 
-load_dotenv()
+_HERE = os.path.dirname(os.path.abspath(__file__))
+
+load_dotenv(os.path.join(_HERE, ".env"))
 
 BUCKET_NAME = os.environ['AWS_BUCKET_NAME']
 BUCKET_PATH = 'uploads/'
@@ -15,7 +17,7 @@ s3 = boto3.client(
     region_name=os.environ.get('AWS_REGION', 'eu-central-1'),
 )
 
-aws_logger = get_logger("aws", "logs/aws.log")
+aws_logger = get_logger("aws", os.path.join(_HERE, "logs", "aws.log"))
 
 
 def upload_to_s3(file_path: str, file_name: str) -> None:

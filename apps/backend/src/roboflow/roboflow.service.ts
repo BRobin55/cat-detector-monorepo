@@ -27,10 +27,16 @@ export class RoboflowService {
         success: response.data.error ? false : true,
         data: response.data,
       };
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const responseData =
+        typeof error === 'object' && error !== null && 'response' in error
+          ? (error as { response?: { data?: unknown } }).response?.data
+          : undefined;
+      const message = error instanceof Error ? error.message : undefined;
+
       this.logger.error(
         'Error uploading to Roboflow:',
-        error?.response?.data || error?.message
+        responseData ?? message ?? 'Unknown error'
       );
       throw new HttpException(
         { error: 'Failed to upload image to Roboflow' },

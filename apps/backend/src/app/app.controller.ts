@@ -12,6 +12,41 @@ import {
 import { Response } from 'express';
 import { AppService } from './app.service';
 
+const DEFAULT_PAGE_SIZE = 20;
+const MAX_PAGE_SIZE = 100;
+
+function parseNonNegativeInt(
+  value: string | undefined,
+  fallback: number,
+  fieldName: string
+) {
+  if (value === undefined || value === '') {
+    return fallback;
+  }
+
+  const parsed = Number(value);
+  if (!Number.isInteger(parsed) || parsed < 0) {
+    throw new HttpException(
+      `${fieldName} must be a non-negative integer`,
+      HttpStatus.BAD_REQUEST
+    );
+  }
+
+  return parsed;
+}
+
+function parsePageSize(value: string | undefined) {
+  const pageSize = parseNonNegativeInt(value, DEFAULT_PAGE_SIZE, 'pageSize');
+  if (pageSize === 0 || pageSize > MAX_PAGE_SIZE) {
+    throw new HttpException(
+      `pageSize must be between 1 and ${MAX_PAGE_SIZE}`,
+      HttpStatus.BAD_REQUEST
+    );
+  }
+
+  return pageSize;
+}
+
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) {}
@@ -22,8 +57,8 @@ export class AppController {
     @Query('pageSize') pageSize?: string
   ) {
     return this.appService.getImageUrls(
-      parseInt(page ?? '0'),
-      parseInt(pageSize ?? '20')
+      parseNonNegativeInt(page, 0, 'page'),
+      parsePageSize(pageSize)
     );
   }
 
@@ -53,6 +88,10 @@ export class AppController {
 
   @Post('move-images')
   moveImages(@Body('keys') keys: string[]) {
+    if (!keys || !Array.isArray(keys) || keys.length === 0) {
+      throw new HttpException('Keys array is required', HttpStatus.BAD_REQUEST);
+    }
+
     return this.appService.moveToArchive(keys);
   }
 }
