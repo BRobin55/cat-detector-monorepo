@@ -1,0 +1,12 @@
+monorepo_root = true
+
+[tools]
+node = "24"
+python = "3.11"
+
+[monorepo]
+config_roots = ["apps/frontend", "apps/backend", "apps/cat-detection"]
+
+[tasks.install]
+description = "Install all JS dependencies"
+run = "npm install"

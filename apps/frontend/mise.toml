@@ -1,0 +1,24 @@
+[tasks.dev]
+description = "Start development server"
+run = "npx vite"
+dir = "{{config_root}}"
+
+[tasks.build]
+description = "Build for production"
+run = "npx vite build"
+dir = "{{config_root}}"
+
+[tasks.preview]
+description = "Preview production build"
+run = "npx vite preview"
+dir = "{{config_root}}"
+
+[tasks.typecheck]
+description = "Type-check without emitting"
+run = "npx tsc -p tsconfig.app.json --noEmit"
+dir = "{{config_root}}"
+
+[tasks.test]
+description = "Run tests with vitest"
+run = "npx vitest"
+dir = "{{config_root}}"

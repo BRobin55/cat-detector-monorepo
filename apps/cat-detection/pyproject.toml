@@ -1,0 +1,17 @@
+[project]
+name = "cat-detection"
+version = "0.1.0"
+description = "Cat detection and deterrent system for Raspberry Pi"
+requires-python = ">=3.11"
+dependencies = [
+    "opencv-python-headless",
+    "numpy",
+    "ultralytics",
+    "boto3",
+    "pydub",
+    "onnxruntime",
+    "python-dotenv",
+    # Pi-specific — install manually on device or via optional extras
+    # "picamera2",
+    # "torch",
+]

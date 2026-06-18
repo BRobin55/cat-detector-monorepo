@@ -1,0 +1,22 @@
+[tools]
+python = "3.11"
+
+[tasks.run]
+description = "Run cat detection on Raspberry Pi"
+run = "uv run python cat_detection.py"
+dir = "{{config_root}}"
+
+[tasks.train]
+description = "Train the YOLO model"
+run = "uv run python train_model.py"
+dir = "{{config_root}}"
+
+[tasks.upload]
+description = "Upload images to S3"
+run = "uv run python upload_images.py"
+dir = "{{config_root}}"
+
+[tasks.sync]
+description = "Install/sync Python dependencies via uv"
+run = "uv sync"
+dir = "{{config_root}}"

@@ -1,0 +1,14 @@
+[tasks.dev]
+description = "Start development server with hot reload"
+run = "node --watch --env-file=.env -r @swc-node/register src/main.ts"
+dir = "{{config_root}}"
+
+[tasks.build]
+description = "Compile TypeScript for production"
+run = "npx tsc -p tsconfig.app.json"
+dir = "{{config_root}}"
+
+[tasks.test]
+description = "Run tests with jest"
+run = "npx jest"
+dir = "{{config_root}}"

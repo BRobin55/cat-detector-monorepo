@@ -1,0 +1,92 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "frontend: dev",
+      "type": "shell",
+      "command": "mise run //apps/frontend:dev",
+      "group": "none",
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "frontend: build",
+      "type": "shell",
+      "command": "mise run //apps/frontend:build",
+      "group": "build",
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "frontend: typecheck",
+      "type": "shell",
+      "command": "mise run //apps/frontend:typecheck",
+      "group": "test",
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "backend: dev",
+      "type": "shell",
+      "command": "mise run //apps/backend:dev",
+      "group": "none",
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "backend: build",
+      "type": "shell",
+      "command": "mise run //apps/backend:build",
+      "group": "build",
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "cat-detection: run",
+      "type": "shell",
+      "command": "mise run //apps/cat-detection:run",
+      "group": "none",
+      "isBackground": true,
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "cat-detection: sync deps",
+      "type": "shell",
+      "command": "mise run //apps/cat-detection:sync",
+      "group": "none",
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "start all (frontend + backend)",
+      "dependsOn": ["frontend: dev", "backend: dev"],
+      "dependsOrder": "parallel",
+      "group": "none",
+      "problemMatcher": []
+    }
+  ]
+}
